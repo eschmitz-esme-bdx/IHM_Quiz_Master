@@ -1,1 +1,27 @@
-{}
+[
+  {
+    "question": "Quelle est la capitale de la France ?",
+    "answers": ["Paris", "Lyon", "Marseille", "Bordeaux"],
+    "correct": "Paris"
+  },
+  {
+    "question": "Quel est le langage principal utilisé avec PyQt ?",
+    "answers": ["Java", "Python", "C++", "JavaScript"],
+    "correct": "Python"
+  },
+  {
+    "question": "Quel patron de conception est utilisé dans ce projet ?",
+    "answers": ["MVC", "Singleton", "Observer", "Factory"],
+    "correct": "MVC"
+  },
+  {
+    "question": "Quelle bibliothèque PyQt utilise-t-on pour créer des interfaces graphiques ?",
+    "answers": ["PyQt5", "Tkinter", "wxPython", "Kivy"],
+    "correct": "PyQt5"
+  },
+  {
+    "question": "Quel fichier contient les données du quiz dans ce projet ?",
+    "answers": ["questions.json", "data.xml", "quiz.csv", "model.db"],
+    "correct": "questions.json"
+  }
+]

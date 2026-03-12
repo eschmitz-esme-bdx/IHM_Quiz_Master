@@ -1,14 +1,16 @@
+import json
+
+
 class QuizModel:
-    def __init__(self):
-        self.questions = [
-            {
-                "question": "Quelle est la capitale de la France ?",
-                "answers": ["Paris", "Lyon", "Marseille", "Bordeaux"],
-                "correct": "Paris"
-            }
-        ]
+    def __init__(self, json_file="Resources/questions.json"):
+        self.questions = self.load_questions(json_file)
         self.current_index = 0
         self.score = 0
+        self.answered_questions = set()
+
+    def load_questions(self, json_file):
+        with open(json_file, encoding="utf-8") as f:
+            return json.load(f)
 
     def get_current_question(self):
         return self.questions[self.current_index]

@@ -6,6 +6,7 @@ from Model.quiz_model import QuizModel
 from Controller.quiz_controller import QuizController
 
 app = QApplication(sys.argv)
+app.setStyle("Fusion")
 app.setWindowIcon(QIcon("Resources/quizicon.png"))
 model = QuizModel()
 view = QuizView()
