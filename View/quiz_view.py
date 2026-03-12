@@ -11,10 +11,14 @@ class QuizView(QWidget):
         self.setWindowTitle("QuizMaster")
         self.resize(400, 300)
 
-        # Question
+        # Question + Score (header)
         self.question_label = QLabel("Quelle est la capitale de la France ?")
-        self.question_label.setAlignment(Qt.AlignCenter)
+        self.question_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         self.question_label.setStyleSheet("font-size: 16px; font-weight: bold;")
+        self.score_label1 = QLabel("Score :")
+        self.score_label1.setStyleSheet("font-size: 14px; color: #ffffff;")
+        self.score_label2 = QLabel("0")
+        self.score_label2.setStyleSheet("font-size: 14px; font-weight: bold; color: #54a0ff;")
 
         # Radio buttons
         self.button_group = QButtonGroup(self)
@@ -38,9 +42,16 @@ class QuizView(QWidget):
         navigation_layout.addWidget(self.prev_button)
         navigation_layout.addWidget(self.next_button)
 
+        # Header layout: question à gauche, score à droite
+        header_layout = QHBoxLayout()
+        header_layout.addWidget(self.question_label)
+        header_layout.addStretch()
+        header_layout.addWidget(self.score_label1)
+        header_layout.addWidget(self.score_label2)
+
         # Main layout
         main_layout = QVBoxLayout()
-        main_layout.addWidget(self.question_label)
+        main_layout.addLayout(header_layout)
         main_layout.addLayout(answers_layout)
         main_layout.addLayout(navigation_layout)
         self.setLayout(main_layout)
