@@ -7,7 +7,7 @@ class StartView(QWidget):
         super().__init__()
 
         # TODO: Créer un QLabel titre avec le texte "QuizMaster"
-        #       et le centrer horizontalement (Qt.AlignCenter)
+        #       setObjectName("title") pour le style, centrer avec Qt.AlignCenter
 
         # TODO: Créer un QLabel description avec une courte présentation du quiz
 
@@ -16,6 +16,4 @@ class StartView(QWidget):
         # TODO: Assembler les widgets dans un QVBoxLayout
         #       Ajouter des marges et de l'espacement (setContentsMargins, setSpacing)
         #       Centrer les widgets avec addStretch() avant et après
-
-        # TODO: Appliquer le même stylesheet que dans quiz_view.py
         pass

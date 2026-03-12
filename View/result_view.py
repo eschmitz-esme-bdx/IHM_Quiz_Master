@@ -7,6 +7,7 @@ class ResultView(QWidget):
         super().__init__()
 
         # TODO: Créer un QLabel titre (ex: "Quiz terminé !")
+        #       setObjectName("title") pour le style, centrer avec Qt.AlignCenter
 
         # TODO: Créer self.score_label = QLabel()
         #       Ce label affichera le score (mis à jour par update_score)
@@ -15,8 +16,6 @@ class ResultView(QWidget):
 
         # TODO: Assembler dans un QVBoxLayout centré
         #       avec marges et espacement
-
-        # TODO: Appliquer le même stylesheet que dans quiz_view.py
 
     def update_score(self, score, total):
         # TODO: Mettre à jour self.score_label avec le texte
