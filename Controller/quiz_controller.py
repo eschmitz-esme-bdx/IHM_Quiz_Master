@@ -1,14 +1,25 @@
 from PyQt5.QtWidgets import QMessageBox
+from View.main_window import QUIZ_PAGE, RESULT_PAGE
 
 
 class QuizController:
-    def __init__(self, model, view):
+    def __init__(self, model, start_view, quiz_view, result_view, main_window):
         self.model = model
-        self.view = view
+        self.view = quiz_view
+        self.result_view = result_view
+        self.main_window = main_window
+
         self.view.next_button.clicked.connect(self.next_question)
         self.view.prev_button.clicked.connect(self.prev_question)
         self.view.progress_bar.setMaximum(len(self.model.questions))
+
+        start_view.start_button.clicked.connect(self.show_quiz)
+        result_view.restart_button.clicked.connect(self.restart_quiz)
+
         self.update_view()
+
+    def show_quiz(self):
+        self.main_window.show_page(QUIZ_PAGE)
 
     def update_view(self):
         question = self.model.get_current_question()
@@ -52,13 +63,20 @@ class QuizController:
             self.model.current_index += 1
             self.update_view()
         else:
-            QMessageBox.information(
-                self.view,
-                "Quiz terminé",
-                f"Quiz terminé ! Votre score final : {self.model.score}/{len(self.model.questions)}"
-            )
+            self.show_result()
 
     def prev_question(self):
         if self.model.current_index > 0:
             self.model.current_index -= 1
             self.update_view()
+
+    def show_result(self):
+        self.result_view.update_score(self.model.score, len(self.model.questions))
+        self.main_window.show_page(RESULT_PAGE)
+
+    def restart_quiz(self):
+        self.model.score = 0
+        self.model.current_index = 0
+        self.model.answered_questions = set()
+        self.main_window.show_page(QUIZ_PAGE)
+        self.update_view()
