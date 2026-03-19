@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QWidget, QLabel, QVBoxLayout, QPushButton
 from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QPixmap
 
 
 class ResultView(QWidget):
@@ -26,6 +27,16 @@ class ResultView(QWidget):
         layout.addWidget(self.restart_button)
         layout.addStretch()
         self.setLayout(layout)
+
+        self.bg_label = QLabel(self)
+        pixmap = QPixmap("Resources/result.jpeg")
+        self.bg_label.setPixmap(pixmap)
+        self.bg_label.setScaledContents(True)
+        self.bg_label.lower()
+
+    def resizeEvent(self, event):
+        self.bg_label.setGeometry(0, 0, self.width(), self.height())
+        super().resizeEvent(event)
 
     def update_score(self, score, total):
         self.score_label.setText(f"Votre score : {score} / {total}")
