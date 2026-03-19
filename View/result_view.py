@@ -38,5 +38,9 @@ class ResultView(QWidget):
         self.bg_label.setGeometry(0, 0, self.width(), self.height())
         super().resizeEvent(event)
 
+    def showEvent(self, event):
+        self.bg_label.setGeometry(0, 0, self.width(), self.height())
+        super().showEvent(event)
+
     def update_score(self, score, total):
         self.score_label.setText(f"Votre score : {score} / {total}")

@@ -83,3 +83,7 @@ class QuizView(QWidget):
     def resizeEvent(self, event):
         self.bg_label.setGeometry(0, 0, self.width(), self.height())
         super().resizeEvent(event)
+
+    def showEvent(self, event):
+        self.bg_label.setGeometry(0, 0, self.width(), self.height())
+        super().showEvent(event)
