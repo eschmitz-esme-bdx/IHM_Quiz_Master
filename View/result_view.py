@@ -5,7 +5,7 @@ from PyQt5.QtCore import Qt
 class ResultView(QWidget):
     def __init__(self):
         super().__init__()
-        # TODO: self.setObjectName("resultScreen")
+        self.setObjectName("resultScreen")
 
         title_label = QLabel("Quiz terminé !")
         title_label.setAlignment(Qt.AlignCenter)

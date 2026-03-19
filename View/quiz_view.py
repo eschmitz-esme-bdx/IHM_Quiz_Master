@@ -3,7 +3,7 @@ from PyQt5.QtWidgets import (
     QRadioButton, QButtonGroup, QPushButton, QProgressBar
 )
 from PyQt5.QtCore import Qt
-# TODO: importer QPixmap → from PyQt5.QtGui import QPixmap
+from PyQt5.QtGui import QPixmap
 
 
 class QuizView(QWidget):
@@ -14,12 +14,12 @@ class QuizView(QWidget):
         self.question_label = QLabel("")
         self.question_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         self.question_label.setWordWrap(True)
-        # TODO: self.question_label.setObjectName("questionLabel")
+        self.question_label.setObjectName("questionLabel")
 
         self.score_label1 = QLabel("Score :")
-        # TODO: self.score_label1.setObjectName("scoreLabel")
+        self.score_label1.setObjectName("scoreLabel")
         self.score_label2 = QLabel("0")
-        # TODO: self.score_label2.setObjectName("scoreLabel")
+        self.score_label2.setObjectName("scoreLabel")
 
         # Radio buttons (dynamiques)
         self.button_group = QButtonGroup(self)
@@ -38,7 +38,7 @@ class QuizView(QWidget):
         self.progress_bar = QProgressBar()
         self.progress_bar.setValue(0)
         self.progress_bar.setFormat("%p%")
-        self.progress_bar.setFixedHeight(10)
+        self.progress_bar.setFixedHeight(20)
 
         # Navigation
         self.prev_button = QPushButton("Précédent")
@@ -64,12 +64,11 @@ class QuizView(QWidget):
         main_layout.addLayout(navigation_layout)
         self.setLayout(main_layout)
 
-        # TODO: ajouter l'image de fond (QLabel + QPixmap + setScaledContents + lower)
-        # self.bg_label = QLabel(self)
-        # pixmap = QPixmap("Resources/quizview.jpg")
-        # self.bg_label.setPixmap(pixmap)
-        # self.bg_label.setScaledContents(True)
-        # self.bg_label.lower()
+        self.bg_label = QLabel(self)
+        pixmap = QPixmap("Resources/quizview.jpg")
+        self.bg_label.setPixmap(pixmap)
+        self.bg_label.setScaledContents(True)
+        self.bg_label.lower()
 
     def update_question(self, question, answers):
         self.question_label.setText(question)
@@ -81,6 +80,6 @@ class QuizView(QWidget):
     def update_score(self, score):
         self.score_label2.setText(str(score))
 
-    # TODO: implémenter resizeEvent pour adapter l'image de fond
     def resizeEvent(self, event):
-        pass
+        self.bg_label.setGeometry(0, 0, self.width(), self.height())
+        super().resizeEvent(event)

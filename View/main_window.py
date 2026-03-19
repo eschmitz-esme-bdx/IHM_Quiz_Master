@@ -9,7 +9,7 @@ class MainWindow(QMainWindow):
     def __init__(self, start_view, quiz_view, result_view):
         super().__init__()
         self.setWindowTitle("QuizMaster")
-        self.resize(480, 380)
+        self.setFixedSize(800, 600)
 
         self.stack = QStackedWidget()
         self.stack.addWidget(start_view)
