@@ -1,0 +1,45 @@
+/* ================= GLOBAL ================= */
+QWidget {
+    font-family: "Segoe UI", Arial;
+    font-size: 14px;
+}
+
+/* ================= START SCREEN ================= */
+/* TODO: Styliser les labels de la page d'accueil */
+/* #startScreen QLabel { ... } */
+
+/* TODO: Styliser le bouton de la page d'accueil */
+/* #startScreen QPushButton { ... } */
+
+/* TODO: Ajouter l'effet :hover sur le bouton */
+/* #startScreen QPushButton:hover { ... } */
+
+/* ================= RESULT SCREEN ================= */
+/* TODO: Styliser la page résultat (même logique que startScreen) */
+/* #resultScreen QLabel { ... } */
+/* #resultScreen QPushButton { ... } */
+/* #resultScreen QPushButton:hover { ... } */
+
+/* ================= QUIZ SCREEN ================= */
+/* TODO: Styliser le label de la question */
+/* #questionLabel { ... } */
+
+/* TODO: Styliser le label du score */
+/* #scoreLabel { ... } */
+
+/* TODO: Styliser les radio buttons */
+/* QRadioButton { ... } */
+/* QRadioButton:hover { ... } */
+/* QRadioButton::indicator { ... } */
+/* QRadioButton::indicator:unchecked { ... } */
+/* QRadioButton::indicator:checked { ... } */
+
+/* TODO: Styliser les boutons de navigation (hover, pressed, disabled) */
+/* QPushButton { ... } */
+/* QPushButton:hover { ... } */
+/* QPushButton:pressed { ... } */
+/* QPushButton:disabled { ... } */
+
+/* TODO: Styliser la barre de progression */
+/* QProgressBar { ... } */
+/* QProgressBar::chunk { ... } */

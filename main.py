@@ -12,6 +12,10 @@ app = QApplication(sys.argv)
 app.setStyle("Fusion")
 app.setWindowIcon(QIcon("Resources/quizicon.png"))
 
+# TODO: charger Resources/style.qss et l'appliquer à l'application
+# with open("Resources/style.qss") as f:
+#     app.setStyleSheet(f.read())
+
 model = QuizModel()
 start_view = StartView()
 quiz_view = QuizView()
